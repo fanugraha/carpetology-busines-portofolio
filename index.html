@@ -4,463 +4,1185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jasa Cleaning Kasur & Sofa | Carpetology ID</title>
+  <title>Carpetology ID — Mitra Kebersihan Furnitur untuk Hotel & Properti Premium</title>
   <meta name="description"
-    content="Jasa cleaning kasur dan sofa untuk membantu mengurangi noda, debu, bau, dan tungau. Gratis antar jemput, bisa dikerjakan di workshop atau di rumah." />
+    content="Jasa cuci sofa dan springbed profesional untuk hotel, villa, resort, dan kost eksklusif di Yogyakarta. Survey gratis, jadwal fleksibel, garansi hasil." />
 
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600@display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: {
+              DEFAULT: '#04CDCD',
+              light: '#E6FAFA',
+              mid: '#02A8A8',
+              dark: '#017A7A',
+            },
+            navy: {
+              DEFAULT: '#0D1117',
+              2: '#141B24',
+              3: '#1C2636',
+            },
+            ivory: {
+              DEFAULT: '#F8F5EF',
+              2: '#EDE9E1',
+            },
+            ink: '#1A1F2E',
+            muted: '#6B7280',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garant', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .display {
+      font-family: 'Cormorant Garant', serif;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .ba-before {
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .ba-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .seg-img img {
+      transition: transform .6s ease;
+    }
+
+    .segment-block:hover .seg-img img {
+      transform: scale(1.04);
+    }
+
+    .price-row2:hover {
+      background-color: rgba(4, 205, 205, 0.06);
+    }
+
+    .hdr-blur {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px) saturate(1.4);
+    }
+
+    /* Mobile nav */
+    #mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(26, 31, 46, 0.55);
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #mobile-nav.open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    #mobile-nav-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(80vw, 300px);
+      background: #fff;
+      padding: 5rem 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #mobile-nav.open #mobile-nav-panel {
+      transform: translateX(0);
+    }
+
+    #mobile-nav-panel a.nav-link {
+      display: block;
+      padding: 1rem 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #1A1F2E;
+      border-bottom: 1px solid #f3f4f6;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    #mobile-nav-panel a.nav-link:hover {
+      color: #04CDCD;
+    }
+
+    #mobile-nav-panel a.nav-cta {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #04CDCD;
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    #mobile-nav-panel a.nav-cta:hover {
+      background: #02A8A8;
+    }
+
+    #mobile-nav-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #6B7280;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.375rem;
+    }
+
+    #mobile-nav-close:hover {
+      background: #f3f4f6;
+    }
+  </style>
 </head>
 
-<body>
+<body class="bg-white text-ink font-sans antialiased">
 
-  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <!-- ═══════════════════════════════════════
+     MOBILE NAV OVERLAY
+════════════════════════════════════════ -->
+  <div id="mobile-nav" aria-hidden="true">
+    <div id="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+      <button id="mobile-nav-close" aria-label="Tutup menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <a href="#segmen" class="nav-link">Segmen</a>
+      <a href="#portofolio" class="nav-link">Portofolio</a>
+      <a href="#proses" class="nav-link">Proses</a>
+      <a href="#harga" class="nav-link">Harga</a>
+      <a href="https://wa.me/6282151154727" target="_blank" class="nav-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        Konsultasi Sekarang
+      </a>
+    </div>
+  </div>
 
-  <header class="header" id="header">
-    <div class="container header-container">
-      <a href="#" class="logo">
-        Carpetology<span> ID</span>
+  <!-- ═══════════════════════════════════════
+     HEADER
+════════════════════════════════════════ -->
+  <header class="hdr-blur sticky top-0 z-50 border-b border-gray-100" id="hdr">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+
+      <a href="#" class="flex items-baseline gap-2 no-underline">
+        <span class="font-serif text-xl font-bold text-ink tracking-tight">
+          Carpetology<span class="text-teal"> ID</span>
+        </span>
+        <span
+          class="text-[9px] font-semibold tracking-widest uppercase text-muted border border-gray-200 px-2 py-0.5 rounded">
+          B2B Partner
+        </span>
       </a>
 
-      <nav class="desktop-nav">
-        <a href="#masalah">Masalah</a>
-        <a href="#bahaya">Bahaya</a>
-        <a href="#hasil">Hasil</a>
-        <a href="#proses">Proses</a>
-        <a href="#pricelist">Pricelist</a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#segmen" class="text-sm font-medium text-muted hover:text-ink transition-colors">Segmen</a>
+        <a href="#portofolio" class="text-sm font-medium text-muted hover:text-ink transition-colors">Portofolio</a>
+        <a href="#proses" class="text-sm font-medium text-muted hover:text-ink transition-colors">Proses</a>
+        <a href="#harga" class="text-sm font-medium text-muted hover:text-ink transition-colors">Harga</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="https://wa.me/6282151154727" target="_blank" class="btn-primary desktop-btn">
-          Konsultasi Gratis
-        </a>
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <a href="https://wa.me/6282151154727" target="_blank"
+        class="hidden md:inline-flex items-center gap-2 bg-teal text-white text-sm font-bold px-5 py-2.5 rounded-lg hover:bg-teal-mid transition-colors">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Konsultasi Sekarang
+      </a>
+
+      <button id="burger-btn" class="md:hidden text-ink" aria-label="Buka menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
     </div>
   </header>
 
-  <aside class="mobile-menu" id="mobileMenu">
-    <a href="#masalah">Masalah</a>
-    <a href="#bahaya">Bahaya</a>
-    <a href="#hasil">Hasil</a>
-    <a href="#proses">Proses</a>
-    <a href="#pricelist">Pricelist</a>
-    <a href="https://wa.me/6282151154727" target="_blank" class="btn-primary full-btn">
-      Konsultasi Gratis via WA
-    </a>
-  </aside>
 
-  <div class="floating-mobile-cta">
-    <a href="https://wa.me/6282151154727" target="_blank" class="btn-primary mobile-cta-btn">
-      💬 Hubungi Kami via WhatsApp (Konsultasi Gratis)
-    </a>
-  </div>
+  <!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+  <section
+    class="max-w-6xl mx-auto px-5 lg:px-10 pt-10 pb-12 lg:pt-20 lg:pb-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center lg:min-h-[92svh]">
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="badge">Cleaning Kasur • Sofa • Bebas Bau & Noda</div>
-        <h1>Kasur & Sofa Kelihatan Bersih, Tapi Kok Tiap Malam Gatal-Gatal? Awas, Jutaan Tungau Sedang Beranak Pinak di
-          Sana!</h1>
-        <p class="hero-description">
-          Tidur dan bersantai harusnya nyaman, bukan malah bikin bentol dan bersin. Faktanya, tumpukan debu dan kotoran
-          tungau di kasur serta sofa adalah pemicu utama alergi kulit dan asma. Yuk, lindungi keluarga tercinta dan
-          bersihkan rumah dari sumber penyakit sampai tuntas!
-        </p>
-
-        <div class="hero-points">
-          <div class="hero-point">
-            <div class="point-icon">✓</div>
-            <span><strong>Bersih Tuntas:</strong> Noda hilang, bau apek lenyap, & bebas tungau.</span>
-          </div>
-          <div class="hero-point">
-            <div class="point-icon">✓</div>
-            <span><strong>Praktis:</strong> Bisa langsung dikerjakan di rumah Anda.*</span>
-          </div>
-          <div class="hero-point">
-            <div class="point-icon">✓</div>
-            <span><strong>Gratis Antar-Jemput:</strong> Maksimal radius 7km.</span>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="https://wa.me/6282151154727" target="_blank" class="btn-primary main-cta">
-            Konsultasi Gratis via WhatsApp
-          </a>
-          <a href="#pricelist" class="btn-secondary">
-            Lihat Daftar Harga →
-          </a>
-        </div>
-        <p class="hero-note">*Catatan: Untuk pengerjaan di rumah, minimal daya listrik rumah 2200 watt.</p>
+    <!-- LEFT -->
+    <div class="reveal order-2 lg:order-1">
+      <div class="flex items-center gap-3 mb-5 lg:mb-8">
+        <div class="w-6 h-px bg-teal"></div>
+        <span class="text-[10px] font-semibold tracking-widest uppercase text-teal">Mitra B2B — Yogyakarta</span>
       </div>
 
-      <div class="hero-image-wrapper">
-        <div class="hero-card animation-item">
-          <img src="https://ik.imagekit.io/bl9zo4cxvrbo/dehygienique/wp-content/uploads/2026/02/bahaya-tungau-kasur.png"
-            alt="Simulasi Bahaya Tungau Kasur dan Sofa" />
+      <h1 class="display text-[clamp(36px,8vw,80px)] text-ink mb-5 lg:mb-7 leading-[1.08]">
+        Menjaga Standar<br />
+        <span class="text-teal italic">Furnitur Properti Anda</span>
+      </h1>
+
+      <p class="text-sm lg:text-base text-muted font-light mb-7 lg:mb-10 leading-[1.8]">
+        Membantu hotel, villa, dan pengelola properti menjaga kualitas sofa, springbed, dan karpet melalui program
+        perawatan yang terjadwal, terdokumentasi, dan selaras dengan operasional.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 lg:gap-5 mb-8 lg:mb-14">
+        <a href="https://wa.me/6282151154727" target="_blank"
+          class="inline-flex items-center gap-2 bg-teal text-white text-sm font-bold px-6 py-3 rounded-lg hover:bg-teal-mid transition-colors">
+          Konsultasikan Kebutuhan Anda
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#portofolio"
+          class="inline-flex items-center gap-2 text-sm text-muted hover:text-teal transition-colors">
+          Lihat Portofolio
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Metrics -->
+      <div class="grid grid-cols-3 border border-gray-200 rounded-xl overflow-hidden">
+        <div class="px-4 py-4 lg:px-6 lg:py-5 border-r border-gray-200">
+          <div class="font-serif text-2xl lg:text-3xl font-bold text-ink leading-none mb-1">
+            1.000<span class="text-teal">+</span>
+          </div>
+          <div class="text-[10px] text-muted font-medium tracking-wide">Klien dilayani</div>
         </div>
+        <div class="px-4 py-4 lg:px-6 lg:py-5 border-r border-gray-200">
+          <div class="font-serif text-2xl lg:text-3xl font-bold text-ink leading-none mb-1">
+            50<span class="text-teal">+</span>
+          </div>
+          <div class="text-[10px] text-muted font-medium tracking-wide">Mitra aktif</div>
+        </div>
+        <div class="px-4 py-4 lg:px-6 lg:py-5">
+          <div class="font-serif text-2xl lg:text-3xl font-bold text-ink leading-none mb-1">4.9</div>
+          <div class="text-[10px] text-muted font-medium tracking-wide">Rating kepuasan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Before/After Slider -->
+    <div class="reveal relative order-1 lg:order-2">
+      <div
+        class="relative rounded-2xl overflow-hidden border border-gray-200 cursor-ew-resize aspect-[4/3] lg:aspect-[3/4] select-none"
+        id="heroSlider">
+        <div class="absolute inset-0 w-full h-full">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_8269.jpg"
+            alt="Setelah dicuci" class="w-full h-full object-cover block pointer-events-none" />
+        </div>
+        <div class="absolute inset-0 w-full h-full ba-before" id="heroBeforeClip">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_6913.jpg"
+            alt="Sebelum dicuci" class="w-full h-full object-cover block pointer-events-none" />
+        </div>
+        <div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-teal z-10 -translate-x-1/2" id="heroDivider"></div>
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 bg-teal rounded-full flex items-center justify-center z-20 shadow-lg"
+          id="heroHandle">
+          <i data-lucide="arrows-left-right" class="w-5 h-5 text-white pointer-events-none"></i>
+        </div>
+        <span
+          class="absolute top-4 left-4 z-30 bg-white/80 backdrop-blur text-muted text-[11px] font-semibold tracking-widest uppercase px-3 py-1 rounded">Sebelum</span>
+        <span
+          class="absolute top-4 right-4 z-30 bg-teal/20 text-teal text-[11px] font-semibold tracking-widest uppercase px-3 py-1 rounded">Sesudah</span>
+        <span
+          class="ba-hint absolute bottom-4 left-1/2 -translate-x-1/2 z-30 bg-teal/15 border border-teal/30 text-teal text-[11px] font-medium px-4 py-1.5 rounded whitespace-nowrap transition-opacity duration-300"
+          id="heroHint">
+          Dokumentasi Sebelum & Sesudah
+        </span>
+      </div>
+
+      <div
+        class="absolute -bottom-5 -left-6 bg-white border border-teal/30 rounded-xl p-4 max-w-[210px] shadow-sm hidden lg:block">
+        <i data-lucide="sparkles" class="w-5 h-5 text-teal mb-2"></i>
+        <p class="text-xs text-muted leading-relaxed">
+          <strong class="text-ink font-semibold">Perawatan yang konsisten.</strong>
+          Membantu menjaga kebersihan, kenyamanan, dan usia pakai furnitur.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="border-t border-gray-100 max-w-6xl mx-auto" />
+
+
+  <!-- ═══════════════════════════════════════
+     SEGMEN
+════════════════════════════════════════ -->
+  <section class="max-w-6xl mx-auto px-6 lg:px-10 py-24 reveal" id="segmen">
+    <div class="mb-14">
+      <span class="text-[11px] font-semibold tracking-widest uppercase text-teal block mb-4">Segmen Layanan</span>
+      <h2 class="display text-[clamp(32px,4vw,52px)] text-ink mb-5">Dirancang Mengikuti<br />Operasional Properti</h2>
+      <p class="text-base text-muted font-light max-w-xl leading-[1.75]">
+        Setiap properti memiliki standar operasional yang berbeda. Kami menyesuaikan jadwal, metode kerja, dan frekuensi
+        layanan agar proses perawatan berjalan tanpa mengganggu aktivitas harian.
+      </p>
+    </div>
+
+    <!-- Segment: Hotel -->
+    <div class="segment-block flex rounded-2xl overflow-hidden border border-gray-200 mb-4">
+      <div class="seg-img flex-none w-[44%] overflow-hidden hidden md:block">
+        <img
+          src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_5216.jpg"
+          alt="Hotel dan penginapan" class="w-full h-full object-cover" />
+      </div>
+      <div class="flex flex-col justify-center p-10 lg:p-14 bg-ivory flex-1">
+        <span
+          class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-teal mb-5">
+          <i data-lucide="building-2" class="w-4 h-4"></i>Hotel & Penginapan
+        </span>
+        <h3 class="font-serif text-[clamp(24px,2.5vw,34px)] font-semibold text-ink leading-tight mb-4">
+          Menjaga Standar Kebersihan, Konsisten di Setiap Kamar </h3>
+        <p class="text-sm text-muted leading-[1.75] mb-7">
+          Perawatan berkala adalah kunci menjaga kenyamanan dan usia pakai furnitur Anda. Seluruh proses pengerjaan kami
+          lakukan dengan presisi, mengikuti jadwal operasional hotel yang berlaku.
+        </p>
+        <ul class="flex flex-col gap-3 mb-8">
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Penjadwalan mengikuti operasional properti
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Program perawatan berkala
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Dokumentasi setiap pekerjaan
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Administrasi yang rapi dan transparan
+          </li>
+        </ul>
+        <a href="https://wa.me/6282151154727" target="_blank"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-teal hover:gap-3 transition-all">
+          Konsultasikan Program Perawatan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Segment: Villa -->
+    <div class="segment-block flex flex-row-reverse rounded-2xl overflow-hidden border border-gray-200 mb-4">
+      <div class="seg-img flex-none w-[44%] overflow-hidden hidden md:block">
+        <img
+          src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_4056.jpg"
+          alt="Villa dan resort premium" class="w-full h-full object-cover" />
+      </div>
+      <div class="flex flex-col justify-center p-10 lg:p-14 bg-ivory flex-1">
+        <span
+          class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-teal mb-5">
+          <i data-lucide="palm-tree" class="w-4 h-4"></i>Villa & Resort Premium
+        </span>
+        <h3 class="font-serif text-[clamp(24px,2.5vw,34px)] font-semibold text-ink leading-tight mb-4">
+          Aset Berharga Anda Layak Mendapatkan Penanganan Berstandar</h3>
+        <p class="text-sm text-muted leading-[1.75] mb-7">
+          Beda material, beda penanganan. Sofa beludru, cushion linen, hingga kasur premium memiliki karakteristik unik
+          yang memerlukan teknik khusus. Kami memahami cara merawatnya dengan tepat agar kain tetap terjaga kualitasnya.
+        </p>
+        <ul class="flex flex-col gap-3 mb-8">
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Aman untuk semua jenis bahan, beludru, linen, hingga kulit sintetis
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Pengerjaan saat villa kosong atau di musim low occupancy
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Tingkatkan daya tarik properti Anda. Furnitur bersih berarti foto promosi yang lebih premium dan konten yang
+            lebih menjual.
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Survei lokasi gratis. Tanpa syarat, tanpa kewajiban.
+          </li>
+        </ul>
+        <a href="https://wa.me/6282151154727" target="_blank"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-teal hover:gap-3 transition-all">
+          Konsultasikan villa atau resort Anda <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Segment: Kost -->
+    <div class="segment-block flex rounded-2xl overflow-hidden border border-gray-200">
+      <div class="seg-img flex-none w-[44%] overflow-hidden hidden md:block">
+        <img
+          src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_3913.jpg"
+          alt="Kost eksklusif dan apartemen" class="w-full h-full object-cover" />
+      </div>
+      <div class="flex flex-col justify-center p-10 lg:p-14 bg-ivory flex-1">
+        <span
+          class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-teal mb-5">
+          <i data-lucide="door-open" class="w-4 h-4"></i>Kost Eksklusif & Apartemen
+        </span>
+        <h3 class="font-serif text-[clamp(24px,2.5vw,34px)] font-semibold text-ink leading-tight mb-4">
+          Berikan Kesan Pertama yang Segar bagi Penghuni Baru Anda </h3>
+        <p class="text-sm text-muted leading-[1.75] mb-7">
+          Kenyamanan tidur adalah kesan pertama yang sulit dilupakan. Inilah yang membedakan kost eksklusif Anda dan
+          menjadi alasan utama penghuni untuk terus memperpanjang kontrak.
+        </p>
+        <ul class="flex flex-col gap-3 mb-8">
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Langganan Bulanan, Satu Tagihan Praktis, Seluruh Unit Terlayani
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Prioritas jadwal on demand saat ada pergantian penghuni
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Gratis cuci bantal untuk paket Full House
+          </li>
+          <li class="flex items-start gap-3 text-sm text-ink">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal flex-shrink-0"></span>
+            Kontrak MOU tersedia untuk kerja sama jangka panjang
+          </li>
+        </ul>
+        <a href="https://wa.me/6282151154727" target="_blank"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-teal hover:gap-3 transition-all">
+          Tanya tentang paket kost eksklusif <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
       </div>
     </div>
   </section>
 
-  <main class="content-area">
-    <div class="container content-grid">
+  <hr class="border-t border-gray-100 max-w-6xl mx-auto" />
 
-      <aside class="toc">
-        <div class="toc-card">
-          <h4>Informasi</h4>
-          <a href="#masalah">Masalah yang Sering Terjadi</a>
-          <a href="#bahaya">Bahaya Noda & Tungau</a>
-          <a href="#hasil">Hasil Cleaning</a>
-          <a href="#testimoni">Testimoni</a>
-          <a href="#proses">Proses Pengerjaan</a>
-          <a href="#pricelist">Pricelist</a>
-        </div>
-      </aside>
 
-      <article class="article">
-
-        <section id="masalah" class="section-block animation-item">
-          <div class="section-label">Masalah yang Sering Dialami</div>
-          <h2>Jangan Dibiarkan! Masalah Kasur & Sofa Ini Diam-Daiam Merusak Kesehatan Rumah Anda</h2>
-          <p>Banyak yang baru tersadar setelah muncul gejala gatal-gatal atau bau apek yang menusuk hidung. Apakah kasur
-            atau sofa Anda sudah menunjukkan tanda-tanda bahaya ini?</p>
-
-          <div class="card-grid">
-            <div class="info-card animation-item">
-              <h3>Noda Membandel & Jamur</h3>
-              <p>Bekas ompol anak, tumpahan kopi, hingga bercak jamur hitam yang sudah menahun. Dicuci sendiri malah
-                makin melebar dan bikin kasur jadi lembap.</p>
-            </div>
-            <div class="info-card animation-item">
-              <h3>Sarang Debu & Tungau</h3>
-              <p>Meskipun ganti sprei tiap minggu, jutaan tungau tak terlihat tetap bersarang di dalam busa. Bikin
-                bersin-bersin tiap pagi dan gatal tiap malam.</p>
-            </div>
-            <div class="info-card animation-item">
-              <h3>Kasur & Sofa Apek, Kusam Serta Lembap</h3>
-              <p>Kasur dan Sofa ruang tamu mulai berubah warna, berbau tidak sedap akibat keringat, dan terasa gatal
-                saat dipakai bersantai bersama keluarga.</p>
-            </div>
-          </div>
-        </section>
-
-        <section id="bahaya" class="section-block animation-item">
-          <div class="section-label">Kenapa Harus Dibersihkan</div>
-          <h2>Kita Menghabiskan 8 Jam Sehari di Sini, Tapi Kapan Terakhir Kali Anda Membersihkannya?</h2>
-          <p>Kasur dan sofa adalah material lembut yang paling cepat menyerap keringat, sel kulit mati, dan debu. Jika
-            dibiarkan tanpa pembersihan mendalam, inilah dampak buruk yang diam-diam Anda rasakan setiap hari:</p>
-
-          <div class="feature-layout">
-            <div class="feature-card animation-item">
-              <h4>Sarang Bau Apek & Lembap</h4>
-              <p>Keringat dan kelembapan ruangan yang terserap bertahun-tahun menciptakan aroma tidak sedap yang
-                mengganggu ruangan, bahkan memicu tumbuhnya bakteri.</p>
-            </div>
-            <div class="feature-card animation-item">
-              <h4>Penumpukan Jutaan Partikel Mikro</h4>
-              <p>Bukan cuma debu kasat mata, serat kain kasur dan sofa menyimpan jutaan serpihan kulit mati yang menjadi
-                makanan utama dan tempat subur bagi pertumbuhan tungau.</p>
-            </div>
-            <div class="feature-card animation-item">
-              <h4>Kualitas Tidur & Imunitas Turun</h4>
-              <p>Sering terbangun di tengah malam karena gatal atau bersin membuat tidur tidak nyenyak. Akibatnya, Anda
-                bangun dalam keadaan lelah, lemas, dan kurang produktif.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- BEFORE AFTER (TOTAL 6 GAMBAR) -->
-        <section id="hasil" class="section-block animation-item">
-
-          <div class="section-label">
-            Hasil Pengerjaan
-          </div>
-
-          <h2>
-            Lihat Sendiri Hasil Nyata Kasur & Sofa yang Kembali Seperti Baru
-          </h2>
-
-          <p>
-            Jangan tunggu sampai noda berjamur atau tungau bersarang semakin dalam. Ini adalah bukti nyata kepuasan
-            ratusan pelanggan yang kasur dan sofanya berhasil kami selamatkan.
-          </p>
-
-          <div class="card-grid before-after-grid">
-
-            <img
-              src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_8269.jpg"
-              alt="Before After Sofa 1" class="ba-img-full animation-item" />
-
-            <img
-              src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_6913.jpg"
-              alt="Before After Sofa 2" class="ba-img-full animation-item" />
-
-            <img
-              src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/image.jpg"
-              alt="Before After Kasur 1" class="ba-img-full animation-item" />
-
-            <img
-              src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_5216.jpg"
-              alt="Before After Kasur 2" class="ba-img-full animation-item" />
-
-            <img
-              src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_4056.jpg"
-              alt="Before After Cushion" class="ba-img-full animation-item" />
-
-            <img
-              src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_3913.jpg"
-              alt="Before After Karpet" class="ba-img-full animation-item" />
-
-          </div>
-
-        </section>
-
-        <section id="testimoni" class="section-block animation-item">
-          <div class="section-label">Testimoni Customer</div>
-          <h2>Lebih dari 1.000+ Keluarga Sudah Membuktikan Kesegarannya. Ini Kata Mereka!</h2>
-          <p>Kenyamanan dan kesehatan keluarga Anda adalah prioritas kami. Simak cerita jujur dari mereka yang berhasil
-            terbebas dari masalah gatal dan debu kasur.</p>
-
-          <div class="testimonial-grid">
-            <div class="testimonial-card animation-item">
-              <div class="testimonial-stars">★★★★★</div>
-              <p class="testimonial-text">"Awalnya pusing banget anak bungsu sering garuk-garuk badan tiap malam. Pas
-                dipanggil tim cleaning, ternyata kotoran tungau yang keluar banyak banget sampai hitam airnya! Sekarang
-                tidur anak jadi nyenyak, gatal-gatal langsung hilang"</p>
-              <div class="testimonial-user"><strong>Ibu Rina</strong> <span>Sleman</span></div>
-            </div>
-            <div class="testimonial-card animation-item">
-              <div class="testimonial-stars">★★★★★</div>
-              <p class="testimonial-text">"Sofa kain di ruang tamu tadinya kusam dan bau apek gara-gara sering didudukin
-                pas keringatan. Setelah di-cleaning, warnanya balik cerah lagi dan baunya jadi wangi seger banget. Pas
-                banget buat nyambut tamu!"</p>
-              <div class="testimonial-user"><strong>Pak Dedi</strong> <span>Yogyakarta</span></div>
-            </div>
-            <div class="testimonial-card animation-item">
-              <div class="testimonial-stars">★★★★★</div>
-              <p class="testimonial-text">"Puas banget sama pelayanannya. Teknisi datang tepat waktu, ramah, dan ramah
-                anak juga. Proses kerjanya rapi banget. Suami yang biasanya bersin-bersin tiap pagi akibat alergi debu,
-                sekarang udah gak pernah lagi."</p>
-              <div class="testimonial-user"><strong>Ibu Fitri</strong> <span>Bantul</span></div>
-            </div>
-          </div>
-        </section>
-
-        <section id="proses" class="section-block animation-item">
-          <div class="section-label">Proses Pengerjaan</div>
-          <h2>Punya Masalah Daya Listrik Kecil atau Sibuk? Pilih Metode yang Paling Pas untuk Anda</h2>
-          <p>Kami mengerti setiap rumah memiliki kebutuhan yang berbeda. Pilih layanan langsung di tempat atau
-            antar-jemput workshop demi kenyamanan maksimal Anda.</p>
-
-          <div class="card-grid">
-            <div class="info-card animation-item">
-              <h3>Antar-Jemput Workshop (Rekomendasi Hemat Daya)</h3>
-              <p>Kasur atau sofa Anda kami jemput dan bersihkan secara intensif di workshop kami. Sangat cocok jika daya
-                listrik rumah Anda terbatas atau Anda sedang sibuk di luar rumah.</p>
-              <div class="process-list">
-                <div>• Gratis Antar-Jemput (Radius maks 7km)</div>
-                <div>• Deep Cleaning Maksimal untuk noda membandel/berat</div>
-                <div>• Rumah Tetap Bersih tanpa bising mesin vakum</div>
-              </div>
-            </div>
-            <div class="info-card animation-item">
-              <h3>Dikerjakan di Rumah Anda (Opsi Praktis)</h3>
-              <p>Tim profesional kami datang langsung ke lokasi untuk membersihkan kasur dan sofa di depan mata Anda.
-                Proses cepat, higienis, dan langsung siap pakai.</p>
-              <div class="process-list">
-                <div>• Praktis & Instan (Selesai dalam 60-120 menit)</div>
-                <div>• Bisa Dipantau Langsung proses pembersihannya</div>
-                <div>• Menggunakan Mesin Khusus berstandar profesional*</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="pricelist" class="section-block animation-item">
-          <div class="section-label">Daftar Harga & Layanan</div>
-          <h2>Investasi Terbaik untuk Kesehatan & Kenyamanan Tidur Keluarga</h2>
-          <p>Pilih kategori layanan pembersihan yang Anda butuhkan. Harga transparan tanpa biaya tersembunyi!</p>
-
-          <div class="pricing-notice">
-            <div class="notice-item">
-              <div class="point-icon">✓</div> Garansi Bersih & Wangi Higienis (Pengerjaan ulang jika hasil tidak sesuai)
-            </div>
-            <div class="notice-item">
-              <div class="point-icon">✓</div> Gratis Antar-Jemput Workshop jika radius rumah maksimal 7 KM
-            </div>
-          </div>
-
-          <div class="price-group-container">
-            <div class="price-group-header">
-              <h3>🛏️ Pricelist Springbed</h3>
-              <span>Spesialis Cuci Kasur & Springbed</span>
-            </div>
-            <div class="price-table-responsive">
-              <table class="price-table">
-                <thead>
-                  <tr>
-                    <th>Tipe Kasur</th>
-                    <th>Ukuran</th>
-                    <th>Harga</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Super King</strong></td>
-                    <td>2 x 2 m</td>
-                    <td class="price-value">Rp 340.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>King</strong></td>
-                    <td>1,8 x 2 m</td>
-                    <td class="price-value">Rp 306.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Queen</strong></td>
-                    <td>1,6 x 2 m</td>
-                    <td class="price-value">Rp 272.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Single</strong></td>
-                    <td>1,2 x 2 m</td>
-                    <td class="price-value">Rp 204.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Single</strong></td>
-                    <td>1 x 2 m</td>
-                    <td class="price-value">Rp 170.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Kasur Bayi</strong></td>
-                    <td class="center-text">-</td>
-                    <td class="price-value">Rp 110.000</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="price-group-footer">
-              <p>• Pengerjaan di tempat jarak max 7KM dari Carpetology.id</p>
-              <p>• Pengerjaan mencakup bagian atas dan 4 sisi samping kasur</p>
-            </div>
-          </div>
-
-          <div class="price-group-container">
-            <div class="price-group-header">
-              <h3>🛋️ Pricelist Sofa</h3>
-              <span>Spesialis Cuci Sofa & Sofa Bed</span>
-            </div>
-            <div class="price-table-responsive">
-              <table class="price-table">
-                <thead>
-                  <tr>
-                    <th>Jenis Sofa</th>
-                    <th>Satuan / Ukuran</th>
-                    <th>Harga</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Sofa Kantor</strong></td>
-                    <td>Per Seat (Dudukan)</td>
-                    <td class="price-value">Rp 35.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Sofa Standar</strong></td>
-                    <td>Per Seat (Dudukan)</td>
-                    <td class="price-value">Rp 75.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Sofabed Small</strong></td>
-                    <td>Unit</td>
-                    <td class="price-value">Rp 200.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Sofabed Medium</strong></td>
-                    <td>Unit</td>
-                    <td class="price-value">Rp 250.000</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Sofabed Big</strong></td>
-                    <td>Unit</td>
-                    <td class="price-value">Rp 300.000</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="price-group-footer">
-              <p>• Menggunakan deterjen khusus anti-bakteri yang aman bagi kain sofa</p>
-              <p>• Efektif mengangkat sisa keringat, debu, bau apek, dan noda tumpahan makanan</p>
-            </div>
-          </div>
-
-          <div class="hero-actions" style="justify-content: center; margin-top: 40px;">
-            <a href="https://wa.me/6282151154727" target="_blank" class="btn-primary main-cta">
-              Pesan Layanan / Booking Jadwal Now
-            </a>
-          </div>
-        </section>
-
-        <section class="section-block cta-block animation-item">
-          <div class="section-label">Konsultasi Gratis</div>
-          <h2>Jangan Biarkan Tungau Merusak Tidur Nyenyak Keluarga Anda!</h2>
-          <p>Kasur dan sofa yang kotor adalah bom waktu bagi kesehatan kulit dan pernapasan. Konsultasikan kondisi kasur
-            Anda sekarang secara GRATIS—tanpa biaya tersembunyi, tanpa repot.</p>
-
-          <div class="hero-points">
-            <div class="hero-point">
-              <div>✓ 100% Gratis Konsultasi & Tanya Biaya</div>
-            </div>
-            <div class="hero-point">
-              <div>✓ Jadwal Fleksibel (Bisa Menyesuaikan Waktu Anda)</div>
-            </div>
-            <div class="hero-point">
-              <div>✓ Garansi Pengerjaan Ulang Jika Tidak Bersih</div>
-            </div>
-          </div>
-
-          <div class="cta-buttons">
-            <a href="https://wa.me/6282151154727" target="_blank" class="btn-primary main-cta">
-              Konsultasi Sekarang
-            </a>
-          </div>
-        </section>
-
-      </article>
+  <!-- ═══════════════════════════════════════
+     PORTOFOLIO
+════════════════════════════════════════ -->
+  <section class="max-w-6xl mx-auto px-6 lg:px-10 py-24 reveal" id="portofolio">
+    <div class="mb-14">
+      <span class="text-[11px] font-semibold tracking-widest uppercase text-teal block mb-4">Portofolio Hasil
+        Kerja</span>
+      <h2 class="display text-[clamp(32px,4vw,52px)] text-ink mb-5">Dokumentasi<br />Setiap Pekerjaan.</h2>
+      <p class="text-base text-muted font-light max-w-xl leading-[1.75]">
+        Setiap pekerjaan didokumentasikan sebagai bentuk transparansi dan laporan hasil kepada klien.
+      </p>
     </div>
-  </main>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>Carpetology ID</h3>
-        <p>Solusi cleaning kasur dan sofa untuk membantu menjaga kenyamanan rumah dan keluarga.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <div
+        class="md:col-span-2 relative rounded-xl overflow-hidden border border-gray-200 aspect-[16/6] cursor-ew-resize select-none port-item"
+        data-idx="0">
+        <div class="absolute inset-0">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_8269.jpg"
+            alt="Sesudah" class="w-full h-full object-cover pointer-events-none" />
+        </div>
+        <div class="absolute inset-0 ba-before" id="pb0">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/image.jpg"
+            alt="Sebelum" class="w-full h-full object-cover pointer-events-none" />
+        </div>
+        <div class="absolute top-0 bottom-0 w-0.5 bg-teal z-10 left-1/2 -translate-x-1/2" id="pd0"></div>
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-teal rounded-full flex items-center justify-center z-20 shadow"
+          id="ph0">
+          <i data-lucide="arrows-left-right" class="w-4 h-4 text-white pointer-events-none"></i>
+        </div>
+        <span
+          class="absolute bottom-3 left-3 z-20 bg-black/70 text-white/80 text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded">Sebelum</span>
+        <span
+          class="absolute bottom-3 right-3 z-20 bg-teal/20 text-teal text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded">Sesudah</span>
+        <span
+          class="absolute top-3 left-3 z-20 bg-black/60 backdrop-blur text-white text-[11px] font-semibold tracking-wide px-2.5 py-1 rounded">Sofa
+          Kain — Ruang Lobby</span>
       </div>
-      <div>
-        <h4>Navigasi</h4>
-        <a href="#masalah">Masalah</a>
-        <a href="#bahaya">Bahaya</a>
-        <a href="#hasil">Hasil</a>
-        <a href="#proses">Proses</a>
+
+      <div
+        class="relative rounded-xl overflow-hidden border border-gray-200 aspect-[4/3] cursor-ew-resize select-none port-item"
+        data-idx="1">
+        <div class="absolute inset-0">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_5216.jpg"
+            alt="Sesudah" class="w-full h-full object-cover pointer-events-none" />
+        </div>
+        <div class="absolute inset-0 ba-before" id="pb1">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_6913.jpg"
+            alt="Sebelum" class="w-full h-full object-cover pointer-events-none" />
+        </div>
+        <div class="absolute top-0 bottom-0 w-0.5 bg-teal z-10 left-1/2 -translate-x-1/2" id="pd1"></div>
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-teal rounded-full flex items-center justify-center z-20 shadow"
+          id="ph1">
+          <i data-lucide="arrows-left-right" class="w-4 h-4 text-white pointer-events-none"></i>
+        </div>
+        <span
+          class="absolute bottom-3 left-3 z-20 bg-black/70 text-white/80 text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded">Sebelum</span>
+        <span
+          class="absolute bottom-3 right-3 z-20 bg-teal/20 text-teal text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded">Sesudah</span>
+        <span
+          class="absolute top-3 left-3 z-20 bg-black/60 backdrop-blur text-white text-[11px] font-semibold tracking-wide px-2.5 py-1 rounded">Springbed
+          — Kamar Hotel</span>
       </div>
+
+      <div
+        class="relative rounded-xl overflow-hidden border border-gray-200 aspect-[4/3] cursor-ew-resize select-none port-item"
+        data-idx="2">
+        <div class="absolute inset-0">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_4056.jpg"
+            alt="Sesudah" class="w-full h-full object-cover pointer-events-none" />
+        </div>
+        <div class="absolute inset-0 ba-before" id="pb2">
+          <img
+            src="https://jektviljmzelxmnnjsqj.supabase.co/storage/v1/object/public/asset-image-linktree-carpetology/IMG_3913.jpg"
+            alt="Sebelum" class="w-full h-full object-cover pointer-events-none" />
+        </div>
+        <div class="absolute top-0 bottom-0 w-0.5 bg-teal z-10 left-1/2 -translate-x-1/2" id="pd2"></div>
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-teal rounded-full flex items-center justify-center z-20 shadow"
+          id="ph2">
+          <i data-lucide="arrows-left-right" class="w-4 h-4 text-white pointer-events-none"></i>
+        </div>
+        <span
+          class="absolute bottom-3 left-3 z-20 bg-black/70 text-white/80 text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded">Sebelum</span>
+        <span
+          class="absolute bottom-3 right-3 z-20 bg-teal/20 text-teal text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded">Sesudah</span>
+        <span
+          class="absolute top-3 left-3 z-20 bg-black/60 backdrop-blur text-white text-[11px] font-semibold tracking-wide px-2.5 py-1 rounded">Sofa
+          — Lounge Villa</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="border-t border-gray-100 max-w-6xl mx-auto" />
+
+
+  <!-- ═══════════════════════════════════════
+     KENAPA KAMI
+════════════════════════════════════════ -->
+  <section class="max-w-6xl mx-auto px-6 lg:px-10 py-24 reveal" id="kenapa">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+
       <div>
-        <h4>Konsultasi</h4>
-        <p>Hubungi tim kami untuk konsultasi gratis dan estimasi biaya cleaning.</p>
-        <a href="https://wa.me/6282151154727" target="_blank" style="color: var(--primary); font-weight: bold;">
-          WhatsApp Admin →
+        <span class="text-[11px] font-semibold tracking-widest uppercase text-teal block mb-5">Kenapa Carpetology
+          ID</span>
+        <h2 class="display text-[clamp(32px,4vw,52px)] text-ink mb-5">Kami Merawat Aset,<br />Bukan Hanya Mencuci</h2>
+        <p class="text-base text-muted font-light leading-[1.75] mb-10">
+          Perawatan rutin adalah kunci investasi jangka panjang. Pembersihan berkala dapat memperpanjang usia pakai
+          springbed Anda hingga 5 tahun lebih lama, menghemat biaya penggantian yang jauh lebih besar di masa depan.
+        </p>
+
+        <div class="divide-y divide-gray-100 border-t border-gray-100">
+          <div class="flex gap-6 py-7">
+            <div class="font-serif text-5xl font-bold text-teal/25 leading-none flex-shrink-0 w-12 -mt-2">01</div>
+            <div>
+              <h4 class="text-sm font-semibold text-ink mb-2">Mesin Extraction Industrial</h4>
+              <p class="text-sm text-muted leading-[1.65]">Kami memastikan setiap serat properti Anda bebas dari
+                kotoran, tungau, dan bakteri hingga ke bagian terdalam, bukan sekadar bersih di permukaan</p>
+            </div>
+          </div>
+          <div class="flex gap-6 py-7">
+            <div class="font-serif text-5xl font-bold text-teal/25 leading-none flex-shrink-0 w-12 -mt-2">02</div>
+            <div>
+              <h4 class="text-sm font-semibold text-ink mb-2">Nol Gangguan Operasional</h4>
+              <p class="text-sm text-muted leading-[1.65]">Kami siap menyesuaikan jadwal dengan operasional Anda—baik
+                itu malam hari, dini hari, maupun saat venue tutup. Kami yang mengikuti ritme bisnis Anda</p>
+            </div>
+          </div>
+          <div class="flex gap-6 py-7">
+            <div class="font-serif text-5xl font-bold text-teal/25 leading-none flex-shrink-0 w-12 -mt-2">03</div>
+            <div>
+              <h4 class="text-sm font-semibold text-ink mb-2">Dokumentasi & Administrasi Lengkap</h4>
+              <p class="text-sm text-muted leading-[1.65]">Kami memberikan laporan komprehensif mulai dari dokumentasi
+                before-after, invoice terstruktur, hingga kontrak kerja yang jelas. Semua disiapkan untuk memudahkan
+                proses audit dan pengelolaan aset properti Anda.</p>
+            </div>
+          </div>
+          <div class="flex gap-6 py-7">
+            <div class="font-serif text-5xl font-bold text-teal/25 leading-none flex-shrink-0 w-12 -mt-2">04</div>
+            <div>
+              <h4 class="text-sm font-semibold text-ink mb-2">Garansi Pengerjaan Ulang</h4>
+              <p class="text-sm text-muted leading-[1.65]">Kepuasan Anda adalah prioritas kami. Jika hasilnya belum
+                sesuai harapan, kami akan kembali memperbaikinya tanpa biaya tambahan. Ini adalah komitmen nyata dalam
+                setiap kerja sama kami.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border border-teal/30 rounded-2xl overflow-hidden">
+        <div class="px-7 py-5 border-b border-gray-100 text-[11px] font-semibold tracking-widest uppercase text-teal">
+          Hasil yang Terukur
+        </div>
+        <div class="divide-y divide-gray-100">
+          <div class="flex items-center justify-between px-7 py-5">
+            <span class="text-sm text-muted">Eliminasi tungau & bakteri</span>
+            <span class="font-serif text-xl font-bold text-ink">99%<span
+                class="text-[11px] text-teal ml-1 font-sans font-medium">efektif</span></span>
+          </div>
+          <div class="flex items-center justify-between px-7 py-5">
+            <span class="text-sm text-muted">Waktu kering pasca cuci</span>
+            <span class="font-serif text-xl font-bold text-ink">2–4<span
+                class="text-[11px] text-teal ml-1 font-sans font-medium">jam</span></span>
+          </div>
+          <div class="flex items-center justify-between px-7 py-5">
+            <span class="text-sm text-muted">Mitra bisnis aktif</span>
+            <span class="font-serif text-xl font-bold text-ink">50+<span
+                class="text-[11px] text-teal ml-1 font-sans font-medium">properti</span></span>
+          </div>
+          <div class="flex items-center justify-between px-7 py-5">
+            <span class="text-sm text-muted">Rating kepuasan klien</span>
+            <span class="font-serif text-xl font-bold text-ink">4.9<span
+                class="text-[11px] text-teal ml-1 font-sans font-medium">/ 5.0</span></span>
+          </div>
+          <div class="flex items-center justify-between px-7 py-5">
+            <span class="text-sm text-muted">Garansi pengerjaan ulang</span>
+            <span class="font-serif text-xl font-bold text-ink">100%<span
+                class="text-[11px] text-teal ml-1 font-sans font-medium">gratis</span></span>
+          </div>
+        </div>
+        <div class="px-7 py-5 bg-teal/5 border-t border-teal/20">
+          <p class="text-sm text-muted leading-relaxed">
+            <strong class="text-teal font-semibold">Survey Lokasi Gratis —</strong>
+            Kami hadir langsung untuk survei lokasi dan memastikan Anda mendapatkan estimasi biaya yang transparan.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="border-t border-gray-100 max-w-6xl mx-auto" />
+
+
+  <!-- ═══════════════════════════════════════
+     PROSES
+════════════════════════════════════════ -->
+  <section class="max-w-6xl mx-auto px-6 lg:px-10 py-24 reveal" id="proses">
+    <div class="text-center max-w-lg mx-auto mb-16">
+      <span class="text-[11px] font-semibold tracking-widest uppercase text-teal block mb-4">Cara Kerja Kami</span>
+      <h2 class="display text-[clamp(32px,4vw,52px)] text-ink mb-5">Dari Pesan Pertama<br />ke Hasil Nyata</h2>
+      <p class="text-base text-muted font-light leading-[1.75]">Proses kami sangat mudah. Serahkan urusan teknis pada
+        kami, tim Anda tinggal terima beres.</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 relative">
+      <div class="hidden lg:block absolute top-6 left-[14%] right-[14%] h-px bg-teal/20"></div>
+
+      <div class="text-center">
+        <div
+          class="w-12 h-12 rounded-full border border-teal/30 bg-white flex items-center justify-center mx-auto mb-5 relative z-10">
+          <span class="font-serif text-xl font-bold text-teal">1</span>
+        </div>
+        <h4 class="text-sm font-semibold text-ink mb-2">Hubungi & Ceritakan</h4>
+        <p class="text-xs text-muted leading-relaxed">Chat WA atau email. Ceritakan jumlah unit, jenis furnitur, dan
+          kondisi yang Anda inginkan.</p>
+      </div>
+      <div class="text-center">
+        <div
+          class="w-12 h-12 rounded-full border border-teal/30 bg-white flex items-center justify-center mx-auto mb-5 relative z-10">
+          <span class="font-serif text-xl font-bold text-teal">2</span>
+        </div>
+        <h4 class="text-sm font-semibold text-ink mb-2">Survey Lokasi Gratis</h4>
+        <p class="text-xs text-muted leading-relaxed">Dapatkan estimasi biaya transparan melalui survei langsung dan
+          perhitungan mendetail dari tim kami.</p>
+      </div>
+      <div class="text-center">
+        <div
+          class="w-12 h-12 rounded-full border border-teal/30 bg-white flex items-center justify-center mx-auto mb-5 relative z-10">
+          <span class="font-serif text-xl font-bold text-teal">3</span>
+        </div>
+        <h4 class="text-sm font-semibold text-ink mb-2">Tentukan Jadwal</h4>
+        <p class="text-xs text-muted leading-relaxed">Pilih waktu yang paling tidak mengganggu operasional, termasuk
+          malam hari atau dini hari.</p>
+      </div>
+      <div class="text-center">
+        <div
+          class="w-12 h-12 rounded-full border border-teal/30 bg-white flex items-center justify-center mx-auto mb-5 relative z-10">
+          <span class="font-serif text-xl font-bold text-teal">4</span>
+        </div>
+        <h4 class="text-sm font-semibold text-ink mb-2">Selesai & Laporan</h4>
+        <p class="text-xs text-muted leading-relaxed">Terima foto before - after dan invoice. Furnitur siap digunakan
+          kembali dalam 2–4 jam.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="border-t border-gray-100 max-w-6xl mx-auto" />
+
+
+  <!-- ═══════════════════════════════════════
+     TESTIMONI
+════════════════════════════════════════ -->
+  <section class="max-w-6xl mx-auto px-6 lg:px-10 py-24 reveal">
+    <div class="mb-14">
+      <span class="text-[11px] font-semibold tracking-widest uppercase text-teal block mb-4">Testimoni Mitra</span>
+      <h2 class="display text-[clamp(32px,4vw,52px)] text-ink mb-5">Dari Mereka yang<br />Sudah Merasakan</h2>
+      <p class="text-base text-muted font-light leading-[1.75]">Lebih dari 50 properti bisnis di Yogyakarta sudah
+        mempercayakan perawatan furnitur kepada kami.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-7 flex flex-col">
+        <div class="flex gap-0.5 mb-5">
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+        </div>
+        <p class="font-serif text-base italic text-ink leading-[1.7] flex-1 mb-6">
+          "Sofa lobby penginapan kami sudah sangat kusam dan berbau. Setelah dikerjakan Carpetology, penampilannya
+          kembali fresh dan wangi. Tamu langsung kasih komentar positif di review."
+        </p>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-teal/10 border border-teal/20 flex items-center justify-center font-serif text-sm font-bold text-teal">
+            R</div>
+          <div>
+            <div class="text-sm font-semibold text-ink">Pak Rudi</div>
+            <div class="text-xs text-muted">Manager Guest House, Sleman</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-7 flex flex-col">
+        <div class="flex gap-0.5 mb-5">
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+        </div>
+        <p class="font-serif text-base italic text-ink leading-[1.7] flex-1 mb-6">
+          "Springbed di kost kami rutin dicuci setiap ada penghuni baru masuk. Tidak ada keluhan gatal atau bau lagi.
+          Paket bulanannya simpel dan harganya sangat masuk akal."
+        </p>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-teal/10 border border-teal/20 flex items-center justify-center font-serif text-sm font-bold text-teal">
+            F</div>
+          <div>
+            <div class="text-sm font-semibold text-ink">Ibu Fitri</div>
+            <div class="text-xs text-muted">Owner Kost Eksklusif, Bantul</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-7 flex flex-col">
+        <div class="flex gap-0.5 mb-5">
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+          <i data-lucide="star" class="w-4 h-4 text-teal fill-teal"></i>
+        </div>
+        <p class="font-serif text-base italic text-ink leading-[1.7] flex-1 mb-6">
+          "Tim datang malam setelah cafe tutup. Pagi harinya sofa sudah bersih dan kering sempurna, tidak ada gangguan
+          ke pelanggan sama sekali. Profesional dan tepat waktu."
+        </p>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-teal/10 border border-teal/20 flex items-center justify-center font-serif text-sm font-bold text-teal">
+            D</div>
+          <div>
+            <div class="text-sm font-semibold text-ink">Pak Dedi</div>
+            <div class="text-xs text-muted">Owner Cafe & Lounge, Yogyakarta</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="border-t border-gray-100 max-w-6xl mx-auto" />
+
+
+  <!-- ═══════════════════════════════════════
+     HARGA
+════════════════════════════════════════ -->
+  <section class="max-w-6xl mx-auto px-6 lg:px-10 py-24 reveal" id="harga">
+    <div class="mb-14">
+      <span class="text-[11px] font-semibold tracking-widest uppercase text-teal block mb-4">Daftar Harga</span>
+      <h2 class="display text-[clamp(32px,4vw,52px)] text-ink mb-5">Harga yang Menyesuaikan Kebutuhan Anda</h2>
+      <p class="text-base text-muted font-light leading-[1.75] max-w-xl">
+        Harga di bawah adalah harga eceran per unit. Klien B2B dengan kontrak bulanan atau volume di atas 10 unit per
+        kunjungan mendapat harga yang lebih menarik hubungi kami untuk diskusi lebih lanjut.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <div class="border border-gray-200 rounded-2xl overflow-hidden">
+        <div class="px-7 py-6 border-b border-gray-100 flex items-center gap-4">
+          <div class="w-10 h-10 bg-teal/10 rounded-lg flex items-center justify-center">
+            <i data-lucide="bed-double" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">Springbed & Kasur</h3>
+            <span class="text-xs text-muted">Cuci profesional semua ukuran</span>
+          </div>
+        </div>
+        <div class="divide-y divide-gray-100">
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Super King</div>
+              <div class="text-xs text-muted mt-0.5">2 × 2 m</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 340.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">King</div>
+              <div class="text-xs text-muted mt-0.5">1,8 × 2 m</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 306.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Queen</div>
+              <div class="text-xs text-muted mt-0.5">1,6 × 2 m</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 272.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Single</div>
+              <div class="text-xs text-muted mt-0.5">1,2 × 2 m</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 204.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Single Kecil</div>
+              <div class="text-xs text-muted mt-0.5">1 × 2 m</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 170.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Kasur Bayi</div>
+              <div class="text-xs text-muted mt-0.5">—</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 110.000</div>
+          </div>
+        </div>
+        <div class="px-7 py-3 bg-gray-50 border-t border-gray-100 text-xs text-muted">
+          Mencakup bagian atas + 4 sisi samping kasur
+        </div>
+      </div>
+
+      <div class="border border-gray-200 rounded-2xl overflow-hidden">
+        <div class="px-7 py-6 border-b border-gray-100 flex items-center gap-4">
+          <div class="w-10 h-10 bg-teal/10 rounded-lg flex items-center justify-center">
+            <i data-lucide="armchair" class="w-5 h-5 text-teal"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">Sofa & Sofa Bed</h3>
+            <span class="text-xs text-muted">Semua jenis kain & bahan</span>
+          </div>
+        </div>
+        <div class="divide-y divide-gray-100">
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Sofa Kantor</div>
+              <div class="text-xs text-muted mt-0.5">Per dudukan / seat</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 35.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Sofa Standar</div>
+              <div class="text-xs text-muted mt-0.5">Per dudukan / seat</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 75.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Sofa Bed Small</div>
+              <div class="text-xs text-muted mt-0.5">Per unit</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 200.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Sofa Bed Medium</div>
+              <div class="text-xs text-muted mt-0.5">Per unit</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 250.000</div>
+          </div>
+          <div class="price-row2 flex items-center justify-between px-7 py-4 transition-colors">
+            <div>
+              <div class="text-sm text-ink">Sofa Bed Big</div>
+              <div class="text-xs text-muted mt-0.5">Per unit</div>
+            </div>
+            <div class="font-serif text-lg font-bold text-teal">Rp 300.000</div>
+          </div>
+        </div>
+        <div class="px-7 py-3 bg-gray-50 border-t border-gray-100 text-xs text-muted">
+          Deterjen anti-bakteri, aman untuk semua jenis kain termasuk bahan premium
+        </div>
+      </div>
+
+      <div class="md:col-span-2 border border-teal/30 rounded-xl px-7 py-5 bg-teal/5">
+        <div class="flex items-start gap-3">
+          <i data-lucide="tag" class="w-5 h-5 text-teal flex-shrink-0 mt-0.5"></i>
+          <p class="text-sm text-muted leading-relaxed">
+            <strong class="text-teal font-semibold">Harga Kontrak B2B —</strong>
+            Diskon 10–20% untuk kontrak bulanan atau volume di atas 10 unit per kunjungan. Invoice terstruktur, MOU
+            tersedia, dan purchase order diterima. Hubungi kami untuk menyesuaikan paket dengan skala properti Anda.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+     CTA BLOCK
+════════════════════════════════════════ -->
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 pb-20 reveal">
+    <div
+      class="bg-teal-light border border-teal/20 rounded-2xl px-10 py-16 lg:px-20 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center relative overflow-hidden">
+      <div class="absolute -left-24 -top-24 w-72 h-72 rounded-full bg-teal/8 pointer-events-none"></div>
+
+      <div class="relative">
+        <h2 class="display text-[clamp(28px,3vw,40px)] text-ink mb-3">Hubungi Kami Sekarang</h2>
+        <p class="text-base text-muted max-w-lg leading-[1.7]">
+          Survey lokasi gratis, pengerjaan di luar jam operasional.
+          Tim kami merespons di hari yang sama.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col gap-3 relative flex-shrink-0">
+        <a href="https://wa.me/6282151154727" target="_blank"
+          class="inline-flex items-center gap-2 bg-teal text-white text-sm font-bold px-7 py-3.5 rounded-lg hover:bg-teal-mid transition-colors whitespace-nowrap">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Chat WhatsApp Sekarang
         </a>
+        <a href="mailto:carpetologyid@gmail.com"
+          class="inline-flex items-center gap-2 border border-gray-300 text-muted text-sm font-semibold px-7 py-3.5 rounded-lg hover:border-teal/40 hover:text-teal transition-colors whitespace-nowrap">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          Kirim Email
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+  <footer class="bg-white border-t border-gray-100 pt-14 pb-8">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <div class="lg:col-span-2">
+          <a href="#" class="flex items-baseline gap-2 mb-4 no-underline">
+            <span class="font-serif text-xl font-bold text-ink">Carpetology<span class="text-teal"> ID</span></span>
+          </a>
+          <p class="text-sm text-muted leading-[1.7] max-w-xs">
+            Jasa cuci sofa dan springbed profesional untuk bisnis perhotelan, properti, dan F&B di Yogyakarta dan
+            sekitarnya.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-[10px] font-bold tracking-widest uppercase text-muted mb-5">Segmen</h5>
+          <div class="flex flex-col gap-3">
+            <a href="#segmen" class="text-sm text-muted hover:text-teal transition-colors">Hotel & Penginapan</a>
+            <a href="#segmen" class="text-sm text-muted hover:text-teal transition-colors">Villa & Resort</a>
+            <a href="#segmen" class="text-sm text-muted hover:text-teal transition-colors">Kost Eksklusif</a>
+            <a href="#segmen" class="text-sm text-muted hover:text-teal transition-colors">Cafe & Kantor</a>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-[10px] font-bold tracking-widest uppercase text-muted mb-5">Kontak</h5>
+          <div class="flex flex-col gap-3">
+            <a href="https://wa.me/6282151154727" target="_blank"
+              class="inline-flex items-center gap-2 text-sm text-muted hover:text-teal transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>0821-5115-4727
+            </a>
+            <a href="mailto:carpetologyid@gmail.com"
+              class="inline-flex items-center gap-2 text-sm text-muted hover:text-teal transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>carpetologyid@gmail.com
+            </a>
+            <a href="https://instagram.com/carpetologyid" target="_blank"
+              class="inline-flex items-center gap-2 text-sm text-muted hover:text-teal transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>@carpetologyid
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-gray-100 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-muted">
+        <span>© 2026 Carpetology ID. Yogyakarta, Indonesia.</span>
+        <span>Melayani area Yogyakarta & sekitarnya</span>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+
+  <!-- Floating WA (mobile) -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 p-3 bg-white/95 border-t border-gray-100">
+    <a href="https://wa.me/6282151154727" target="_blank"
+      class="flex items-center justify-center gap-2 bg-teal text-white font-bold text-sm py-4 rounded-xl">
+      <i data-lucide="message-circle" class="w-5 h-5"></i>
+      Konsultasi B2B via WhatsApp
+    </a>
+  </div>
+
+
+  <script>
+    lucide.createIcons();
+
+    // ─── Mobile Nav ───
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavClose = document.getElementById('mobile-nav-close');
+    const navLinks = document.querySelectorAll('#mobile-nav-panel .nav-link');
+
+    function openNav() {
+      mobileNav.classList.add('open');
+      mobileNav.removeAttribute('aria-hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeNav() {
+      mobileNav.classList.remove('open');
+      mobileNav.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    burgerBtn.addEventListener('click', openNav);
+    mobileNavClose.addEventListener('click', closeNav);
+
+    // Close when clicking the dark overlay (not the panel)
+    mobileNav.addEventListener('click', function (e) {
+      if (!document.getElementById('mobile-nav-panel').contains(e.target)) closeNav();
+    });
+
+    // Close when a nav link is tapped
+    navLinks.forEach(link => link.addEventListener('click', closeNav));
+
+    // ─── Scroll reveal ───
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    // ─── Before/After Slider ───
+    function makeSlider(container, beforeEl, dividerEl, handleEl, hintEl) {
+      let dragging = false;
+      function setPos(pct) {
+        pct = Math.max(5, Math.min(95, pct));
+        beforeEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        dividerEl.style.left = pct + '%';
+        handleEl.style.left = pct + '%';
+      }
+      function getPct(e) {
+        const rect = container.getBoundingClientRect();
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        return ((x - rect.left) / rect.width) * 100;
+      }
+      container.addEventListener('mousedown', e => {
+        dragging = true;
+        if (hintEl) hintEl.classList.add('hidden');
+        setPos(getPct(e));
+      });
+      window.addEventListener('mousemove', e => { if (dragging) setPos(getPct(e)); });
+      window.addEventListener('mouseup', () => dragging = false);
+      container.addEventListener('touchstart', e => {
+        dragging = true;
+        if (hintEl) hintEl.classList.add('hidden');
+        setPos(getPct(e));
+      }, { passive: true });
+      container.addEventListener('touchmove', e => {
+        if (dragging) setPos(getPct(e));
+      }, { passive: true });
+      container.addEventListener('touchend', () => dragging = false);
+    }
+
+    makeSlider(
+      document.getElementById('heroSlider'),
+      document.getElementById('heroBeforeClip'),
+      document.getElementById('heroDivider'),
+      document.getElementById('heroHandle'),
+      document.getElementById('heroHint')
+    );
+
+    [0, 1, 2].forEach(i => {
+      const wrap = document.getElementById('pb' + i)?.closest('.port-item');
+      if (!wrap) return;
+      makeSlider(wrap, document.getElementById('pb' + i), document.getElementById('pd' + i), document.getElementById('ph' + i), null);
+    });
+
+    // ─── Header scroll style ───
+    const hdr = document.getElementById('hdr');
+    window.addEventListener('scroll', () => {
+      hdr.style.boxShadow = window.scrollY > 40 ? '0 1px 16px rgba(0,0,0,0.06)' : '';
+    });
+  </script>
 </body>
 
 </html>
